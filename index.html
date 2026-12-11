@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="vi">
-<head>
+<head><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DichVuVip - Social Media Services</title>
@@ -79,7 +79,140 @@ footer{text-align:center;color:#8190a9;padding:35px}
 <footer>© 2026 DichVuVip. All rights reserved.</footer>
 
 <script>
-let isRegister=false;
+const SUPABASE_URL = "DAN_PROJECT_URL_CUA_BAN";
+const SUPABASE_KEY = "DAN_PUBLISHABLE_KEY_CUA_BAN";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,https://beeomothipofpfopatjz.supabase.co/rest/v1/
+  SUPABASE_KEYsb_publishable_lC-FQh0ZgDkHMIGRfFzJog_nhsJGIbe
+);
+
+let isRegister = false;
+
+function showAuth() {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('auth').style.display = 'block';
+}
+
+function toggleAuth() {
+  isRegister = !isRegister;
+
+  document.getElementById('authTitle').innerText =
+    isRegister ? 'Đăng ký tài khoản' : 'Đăng nhập';
+
+  document.getElementById('authButton').innerText =
+    isRegister ? 'Tạo tài khoản' : 'Đăng nhập';
+
+  document.getElementById('message').innerText = '';
+}
+
+function showMessage(message) {
+  document.getElementById('message').innerText = message;
+}
+
+async function authenticate() {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  if (!email || !password) {
+    showMessage('Vui lòng nhập email và mật khẩu.');
+    return;
+  }
+
+  if (password.length < 8) {
+    showMessage('Mật khẩu cần ít nhất 8 ký tự.');
+    return;
+  }
+
+  const button = document.getElementById('authButton');
+  button.disabled = true;
+  button.innerText = 'Đang xử lý...';
+
+  try {
+    if (isRegister) {
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo:
+            'https://dhphong215.github.io/dichvuvip/'
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        showMessage('Đăng ký thành công!');
+        renderDashboard(data.session);
+      } else {
+        showMessage(
+          'Đăng ký thành công! Hãy kiểm tra email để xác minh tài khoản.'
+        );
+      }
+    } else {
+      const { data, error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      renderDashboard(data.session);
+    }
+  } catch (error) {
+    showMessage('Lỗi: ' + error.message);
+  } finally {
+    button.disabled = false;
+    button.innerText = isRegister ? 'Tạo tài khoản' : 'Đăng nhập';
+  }
+}
+
+function renderDashboard(session) {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('auth').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+
+  let account = document.getElementById('accountEmail');
+
+  if (!account) {
+    account = document.createElement('p');
+    account.id = 'accountEmail';
+    document.getElementById('dashboard').prepend(account);
+  }
+
+  account.innerText = 'Tài khoản: ' + session.user.email;
+}
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert('Không thể đăng xuất: ' + error.message);
+    return;
+  }
+
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('home').style.display = 'block';
+}
+
+async function checkLogin() {
+  const { data } = await db.auth.getSession();
+
+  if (data.session) {
+    renderDashboard(data.session);
+  }
+}
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_IN' && session) {
+    renderDashboard(session);
+  }
+});
+
+checkLogin();
+
+
 
 function showAuth(){
  document.getElementById('home').style.display='none';
