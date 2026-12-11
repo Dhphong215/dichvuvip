@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DichVuVip - Dịch vụ mạng xã hội</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1420;color:#edf2fa;font-family:Arial,sans-serif}
+header{height:70px;background:#141d2b;border-bottom:1px solid #293548;
+display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+.logo{font-size:23px;font-weight:800;color:#438cff}
+.logo span{color:white}
+.balance{background:#202c40;padding:12px 18px;border-radius:12px}
+main{max-width:1050px;margin:30px auto;padding:0 18px 100px}
+h2{color:#438cff}
+.panel{background:#151e2d;border:1px solid #293548;border-radius:17px;padding:22px;margin-bottom:20px}
+.subtitle{color:#a9b6c8;margin:18px 0 10px}
+.platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.platform{padding:17px;background:#182334;border:1px solid #2c394d;
+border-radius:12px;color:white;text-align:left;font-size:16px;cursor:pointer}
+.platform:hover,.platform.active{border:1px solid #08c7e9;background:#1a2b3d}
+.platform b{margin-right:9px}
+input,select{width:100%;padding:14px;margin:7px 0 15px;
+background:#101a29;color:white;border:1px solid #344258;border-radius:10px}
+button.primary{width:100%;padding:15px;background:#347ff0;color:white;
+border:0;border-radius:11px;font-size:16px;font-weight:bold;cursor:pointer}
+button.primary:hover{background:#2468d4}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#1a273a;padding:18px;border-radius:12px}
+.stat small{color:#9eacc0}
+.stat h3{margin-bottom:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#141d2b;
+border-top:1px solid #303b4c;display:flex;justify-content:space-around;padding:12px 5px}
+nav button{background:none;border:0;color:#aab7c9;font-size:12px;cursor:pointer}
+nav button.active{color:#438cff}
+nav span{display:block;font-size:21px;margin-bottom:5px}
+.notice{font-size:12px;color:#93a3b8;line-height:1.6}
+@media(max-width:600px){
+ header{padding:0 15px}
+ main{margin:18px auto;padding:0 12px 100px}
+ .panel{padding:16px}
+ .platforms{gap:8px}
+ .platform{font-size:14px;padding:13px 9px}
+ .cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">⚡ DichVu<span>Vip</span></div>
+ <div class="balance">Ví: <b>0 đ</b></div>
+</header>
+
+<main>
+ <section class="panel">
+  <h2>🛒 Chào mừng đến DichVuVip</h2>
+  <p class="notice">Nền tảng dịch vụ marketing và hỗ trợ phát triển mạng xã hội.</p>
+  <div class="cards">
+   <div class="stat"><small>Số dư tài khoản</small><h3>0 đ</h3></div>
+   <div class="stat"><small>Đơn hàng</small><h3>0</h3></div>
+   <div class="stat"><small>Hỗ trợ</small><h3>24/7</h3></div>
+  </div>
+ </section>
+
+ <section class="panel" id="services">
+  <h2>🛍 Tạo đơn dịch vụ</h2>
+  <p class="subtitle">CHỌN NỀN TẢNG:</p>
+  <div class="platforms">
+   <button class="platform active" onclick="choose(this,'TikTok')"><b>🎵</b>TikTok</button>
+   <button class="platform" onclick="choose(this,'Facebook')"><b>📘</b>Facebook</button>
+   <button class="platform" onclick="choose(this,'Instagram')"><b>📸</b>Instagram</button>
+   <button class="platform" onclick="choose(this,'YouTube')"><b>▶️</b>YouTube</button>
+   <button class="platform" onclick="choose(this,'Telegram')"><b>✈️</b>Telegram</button>
+   <button class="platform" onclick="choose(this,'Shopee')"><b>🛍️</b>Shopee</button>
+   <button class="platform" onclick="choose(this,'Google')"><b>🌐</b>Google</button>
+   <button class="platform" onclick="choose(this,'Discord')"><b>🎮</b>Discord</button>
+  </div>
+
+  <p class="subtitle">DỊCH VỤ:</p>
+  <select id="service">
+   <option>Thiết kế nội dung mạng xã hội</option>
+   <option>Thiết kế ảnh đại diện và ảnh bìa</option>
+   <option>Tư vấn phát triển kênh</option>
+   <option>Phân tích hiệu quả nội dung</option>
+   <option>Quản lý và lên lịch bài đăng</option>
+  </select>
+
+  <p class="subtitle">ĐƯỜNG LINK / THÔNG TIN YÊU CẦU:</p>
+  <input id="link" placeholder="Nhập đường link công khai">
+
+  <p class="subtitle">GHI CHÚ:</p>
+  <input id="note" placeholder="Nội dung yêu cầu (nếu có)">
+
+  <button class="primary" onclick="createOrder()">Gửi yêu cầu dịch vụ</button>
+  <p class="notice">Đây là bản giao diện thử nghiệm. Chức năng gửi yêu cầu chưa kết nối máy chủ hoặc thanh toán.</p>
+ </section>
+
+ <section class="panel" id="orders">
+  <h2>📋 Đơn hàng của tôi</h2>
+  <p id="empty" class="notice">Bạn chưa có yêu cầu dịch vụ nào.</p>
+  <div id="orderList"></div>
+ </section>
+
+ <section class="panel" id="account">
+  <h2>👤 Tài khoản</h2>
+  <p class="notice">Đăng nhập và quản lý tài khoản sẽ được triển khai ở bước tiếp theo.</p>
+  <button class="primary" onclick="alert('Chức năng đăng nhập sẽ được cập nhật sau.')">Đăng nhập / Đăng ký</button>
+ </section>
+</main>
+
+<nav>
+ <button class="active" onclick="go('top')"><span>⌂</span>Trang chủ</button>
+ <button onclick="go('services')"><span>▦</span>Mua dịch vụ</button>
+ <button onclick="go('orders')"><span>▤</span>Đơn hàng</button>
+ <button onclick="go('account')"><span>♙</span>Tài khoản</button>
+</nav>
+
+<script>
+let platform='TikTok';
+let orders=[];
+function choose(el,name){
+ platform=name;
+ document.querySelectorAll('.platform').forEach(x=>x.classList.remove('active'));
+ el.classList.add('active');
+}
+function createOrder(){
+ const link=document.getElementById('link').value.trim();
+ const service=document.getElementById('service').value;
+ if(!link){alert('Vui lòng nhập đường link!');return;}
+ if(!/^https?:\/\//i.test(link)){alert('Vui lòng nhập link bắt đầu bằng https://');return;}
+ orders.push({platform,service,link});
+ document.getElementById('link').value='';
+ document.getElementById('note').value='';
+ document.getElementById('empty').style.display='none';
+ document.getElementById('orderList').innerHTML=orders.map((o,i)=>
+ `<div class="stat" style="margin:10px 0">
+ <b>Yêu cầu #${i+1}</b><p>${o.platform} - ${o.service}</p>
+ <small>${o.link}</small><p><small>Trạng thái: Chờ xử lý (bản thử nghiệm)</small></p>
+ </div>`).join('');
+ alert('Đã ghi nhận yêu cầu trên bản thử nghiệm!');
+}
+function go(id){
+ if(id==='top'){window.scrollTo({top:0,behavior:'smooth'});return;}
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
